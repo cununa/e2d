@@ -241,6 +241,23 @@ h3.sub{font-size:20px;color:var(--navy);margin:52px 0 18px}
 .ct dd a.ln:hover{text-decoration:underline}
 .lgc .bx{flex-wrap:wrap;align-content:center;row-gap:10px}
 @media (max-width:640px){.lgc .bx{height:auto;min-height:150px;padding:16px 20px}}
+.hero{background:#0A1440;color:#fff}
+.hero .hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0A1440 0,rgba(10,20,64,.88) 34%,rgba(10,20,64,0) 62%);pointer-events:none}
+.hero .w{position:relative;z-index:1;grid-template-columns:minmax(0,1fr);min-height:min(76vh,700px)}
+.hero .w>div{max-width:620px}
+.hero .k{color:var(--cyan)}
+.hero h1 em{color:var(--cyan)}
+.hero .d{color:rgba(255,255,255,.84)}
+.hero .btn.o{color:#fff;border-color:#fff}
+.hero .btn.o:hover{background:#fff;color:var(--navy)}
+@media (max-width:1000px){
+  .hero{display:flex;flex-direction:column}
+  .hero::after{display:none}
+  .hero .w{min-height:0;padding-bottom:40px}
+  .hero .hv{position:static;order:2;height:auto;aspect-ratio:4/3;object-position:right center}
+}
+@media (max-width:640px){.hero .hv{aspect-ratio:1/1}}
 .num b.t{font:700 26px/1.3 var(--ko);letter-spacing:-.01em;min-height:51px;display:flex;align-items:flex-end}
 </style>
 </head>
@@ -266,16 +283,13 @@ h3.sub{font-size:20px;color:var(--navy);margin:52px 0 18px}
 <!-- ================= HOME ================= -->
 <div data-view="home">
   <section class="hero">
+    <video class="hv" autoplay muted loop playsinline preload="metadata" poster="assets/e2d_main_A_poster.jpg" aria-hidden="true" tabindex="-1"><source src="assets/e2d_main_A_1080p.webm" type="video/webm"><source src="assets/e2d_main_A_1080p.mp4" type="video/mp4"></video>
     <div class="w">
       <div>
         <div class="k">e2d Group · Everything to Digital</div>
         <h1>건설 데이터를<br><em>금융 가능한 자산</em>으로<br>연결합니다</h1>
         <p class="d">e2d 그룹은 연우테크놀러지, 연우테크건축사사무소와 CL2D, ABIES를 아우르는 그룹입니다. BIM 엔지니어링에서 출발해 설계, 디지털 트윈, 건설 데이터 플랫폼까지 건물의 전 생애를 디지털로 잇습니다.</p>
         <div class="cta"><a class="btn" href="#group">그룹 소개</a><a class="btn o" href="#projects">성과 보기</a></div>
-      </div>
-      <div class="twin" role="img" aria-label="현실의 건물과 디지털 쌍둥이가 데이터로 겹치는 e2d 심벌">
-        <i class="a"></i><i class="b"></i><i class="c"></i>
-        <span class="lb l1">Real</span><span class="lb l3">Data</span><span class="lb l2">Digital</span>
       </div>
     </div>
   </section>
@@ -700,6 +714,8 @@ const hd = document.querySelector('.hd'), mb = document.getElementById('mb');
 mb.addEventListener('click', () => { const on = hd.classList.toggle('open'); mb.setAttribute('aria-expanded', on); mb.setAttribute('aria-label', on ? '메뉴 닫기' : '메뉴 열기'); });
 document.querySelectorAll('.nav a').forEach(a => a.addEventListener('click', () => { hd.classList.remove('open'); mb.setAttribute('aria-expanded', false); }));
 document.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+const hv = document.querySelector('.hv');
+if (matchMedia('(prefers-reduced-motion:reduce)').matches) { hv.removeAttribute('autoplay'); hv.pause(); }
 const views = [...document.querySelectorAll('[data-view]')];
 function route() {
   const h = location.hash.slice(1);
